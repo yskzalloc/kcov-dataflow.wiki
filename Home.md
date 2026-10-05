@@ -26,11 +26,11 @@ The observation points I'm proposing are straightforward. At function frame star
 
 # 5
 
-Today, I'd primarily like to discuss the callback representation, the dependency on debug information, and Linux integration.​
+Today, I'd like to discuss the callback representation, the dependency on debug information, and Linux integration.​
 
 # 6
 
-To demonstrate why this prototype becomes useful when combined with a coverage consumer, I prepared a real-world example. I built an LLVM LibFuzzer-based fuzzing engine for ksmbd using function-boundary observations.​
+I took a time for PoC, I built an LLVM LibFuzzer-based fuzzing engine for ksmbd using function-boundary observations.​
 
 The important point is that this approach helped find real issues in the stateful ksmbd and SMB Direct paths.
 
