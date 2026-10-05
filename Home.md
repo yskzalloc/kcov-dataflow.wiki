@@ -32,7 +32,7 @@ Today, I'd like to discuss the callback representation, the dependency on debug 
 
 I took a time for PoC, I built an LLVM LibFuzzer-based fuzzing engine for ksmbd using function-boundary observations.​
 
-The important point is that this approach helped find real issues in the stateful ksmbd and SMB Direct paths.
+The important point is that this approach helped find real issues in the stateful ksmbd and SMB Direct subsystem.
 
 # 7
 
@@ -85,7 +85,7 @@ For aggregate return types, there are two cases we need to consider. One common 
 
 # 16
 
-You see the trace-ret ABI format in the struct Big​. rust instrument object layout information.
+You see the trace-ret ABI format in the struct Big​. it will instrument with the object layout information.
 
 # 17
 
