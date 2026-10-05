@@ -100,8 +100,8 @@ This diagram is the brief diagram from LLVM SanitizerCoverage side to callback A
 Now I'd like to move on to the parts where I'm specifically looking for direction from this conference and from the maintainers.​
 
 1. First, Linux integration. The current prototype uses a dedicated debugfs device, ioctl namespace, buffer, and task state, which allows it to run alongside existing KCOV. This separation made the prototype easier to implement and avoided changing the existing KCOV record format.​ But for upstream, we need to decide whether this should remain a separate facility, become a new KCOV mode, or perhaps fit into a more general per-task value-observation infrastructure.​
-2. Second, the callback representation. Is it reasonable for num_fields to serve both as a count and as a tag?​
-3. Third, the userspace UAPI. The compiler callback passes size.​
+2. Second, the callback representation. Is it reasonable ABI?​
+3. Third, the userspace UAPI.
 
 So we can observe the values, but the current ABI does not tell us the piece number, source offset, total number of pieces, or source-field identity.​
 
