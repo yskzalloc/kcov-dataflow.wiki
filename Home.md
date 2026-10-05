@@ -89,7 +89,7 @@ You see the trace-ret ABI format in the struct Big​. rust instrument object la
 
 # 17
 
-When usable debug records are available, LLVM can map IR values back to source-level parameters and obtain aggregate field layouts. But trace-args/ret still works even without debug information. without field information in the object.
+When usable debug records are available, LLVM can map IR values back to source-level parameters and obtain aggregate field layouts. But trace-args/ret still works even without debug information without field information in the object.
 
 # 18
 
