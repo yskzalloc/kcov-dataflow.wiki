@@ -36,9 +36,9 @@ The important point is that this approach helped find real issues in the statefu
 
 # 7
 
-Clang or rustc inserts trace-args and trace-ret callbacks through the LLVM SanitizerCoverage pass. There are currently two consumers using the same callback ABI. In the kernel, KCOV-dataflow records typed records into a per-task mmap buffer.​
+Clang or rustc inserts trace-args and trace-ret callbacks through the LLVM SanitizerCoverage pass. In the kernel, KCOV-dataflow records typed records into a per-task mmap buffer.​
 
-In userspace, compiler-rt provides weak default callbacks, and libFuzzer can use these observations as value-profile features. This session focuses mainly on Linux, but the LLVM primitive I've added is not Linux-specific. The support exists at the compiler level.​
+This session focuses mainly on Linux, but the LLVM primitive I've added is not Linux-specific. The support exists at the compiler level.​
 
 # 8
 
