@@ -2,7 +2,7 @@
 
 # 1
 
-Hello, everyone. My name is Yunseong Kim, and I work at Ericsson Software. Today, I'd like to introduce a compiler supported feature that lets us observe values crossing function boundaries in a selected task.​
+Hello, everyone. My name is Yunseong Kim, and I work at Ericsson Software Technology. Today, I'd like to introduce a compiler supported feature that lets us observe values crossing function boundaries in a selected task.​
 
 The current RFC v3 series on the kernel mailing list works end-to-end, from the compiler all the way to the Linux kernel. However, the interface, including the callback ABI, is still an RFC.​
 
