@@ -67,7 +67,7 @@ Let's first look at the trace-args callback ABI.
 - Which argument is this? → arg_idx​
 - Is there an observable value, and how large is it? → size​
 - Is this a direct value or an object address? → val + num_fields​
-- If it's an object, which fields should we read? → field_descs + num_fields​
+- If it's an object, which fields should we read? → offset + num_fields​
 
 # 13
 
