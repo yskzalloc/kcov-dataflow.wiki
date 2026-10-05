@@ -28,12 +28,7 @@ The observation points I'm proposing are straightforward. At function frame star
 
 # 5
 
-Before getting into the main topic, I'd like to clarify what I'm not trying to discuss in this session.​
-I'm not proposing that we solve provenance tracking or reconstruct data-flow graphs today. I'm also not focusing on LLM-based analysis and trace-args/ret support for userspace tooling.​
-
-Those are potential consumers and follow-up work. Instead, toward the end of this talk, I'd like us to focus on three questions: ​
-What should LLVM report? What should the kernel collect? And what should the callback ABI guarantee?​
-So today, I'd primarily like to discuss the callback representation, the dependency on debug information, and Linux integration.​
+Today, I'd primarily like to discuss the callback representation, the dependency on debug information, and Linux integration.​
 
 # 6
 
@@ -51,7 +46,7 @@ In userspace, compiler-rt provides weak default callbacks, and libFuzzer can use
 
 Let me explain how this differs from ftrace-style dynamic text patching. The key differences are selection and representation. KCOV-dataflow records observations only for tasks where the session has been enabled. A global text probe, on the other hand, executes system-wide and then applies filtering.​
 
-Because we use the representation provided by the compiler, we can apply the same observation model to both C and idiomatic Rust. We don't have to assume a fixed number of register arguments or restrict ourselves to repr(C)-style interfaces. And when work moves to a kworker, remote coverage allows the observations to be attributed back to the original session.​
+Because we use the representation provided by the compiler, we can apply the same observation model to both C and Rust. And when work moves to a kworker, remote coverage allows the observations to be attributed back to the original session.​
 
 # 9
 
@@ -59,19 +54,17 @@ Looking at the disassembly of ksmbd_open_durable_fd, the important point is that
 
 # 10
 
-The image here shows the selftest for ru results validated through GitHub CI. You can see the structure argument and structure return value from first test, and remote collecting result from second test.​
+The image here shows the rust selftest results. You can see the structure argument and structure return value from first test, and remote collecting result from second test.​
 
 # 11
 
-Now let me explain how we identify an observation. A function can have multiple parameters, so we need arg_idx to tell us which one we're observing. For a return value, however, the source function has a single logical return value, and the callback symbol itself already identifies the event as a return.​
+Now let me explain how we identify an observation. A function can have multiple parameters, so we need arg_idx to tell us which one we're observing.
 
-So trace-ret does not have an arg_idx.​
+For a return value, however, the source function has a single logical return value, and the callback symbol itself already identifies the event as a return.​ So trace-ret does not have an arg_idx.​
 
 # 12
 
-Let's first look at the trace-args callback ABI. arg_idx tell us where the observation came from. size and val carry the observation itself. And field_descs together with num_fields describe how an existing object should be interpreted.​
-
-On the next slide, I'll distinguish between a direct value and an object address. So, in short,​
+Let's first look at the trace-args callback ABI.
 
 - Which argument is this? → arg_idx​
 - Is there an observable value, and how large is it? → size​
@@ -86,7 +79,7 @@ On the next slide, I'll distinguish between a direct value and an object address
 
 # 14
 
-save the object layout and  for the struct S. intstument for each function argument. You can check the first trace-args instrument send the ABI regarding object. This is void function so, trace-ret is have first path that I've mentioned.​
+Save the object layout and  for the struct S. intstument for each function argument. You can check the first trace-args instrument send the ABI regarding object. This is void function so, trace-ret is have first path that I've mentioned.​
 
 # 15
 
@@ -94,7 +87,7 @@ For aggregate return types, there are two cases we need to consider. One common 
 
 # 16
 
-You see the trace-ret ABI format in the below for the struct Big​
+You see the trace-ret ABI format in the struct Big​. rust instrument object layout information.
 
 # 17
 
@@ -109,15 +102,13 @@ This diagram is the brief diagram from LLVM SanitizerCoverage side to callback A
 Now I'd like to move on to the parts where I'm specifically looking for direction from this conference and from the maintainers.​
 
 1. First, Linux integration. The current prototype uses a dedicated debugfs device, ioctl namespace, buffer, and task state, which allows it to run alongside existing KCOV. This separation made the prototype easier to implement and avoided changing the existing KCOV record format.​ But for upstream, we need to decide whether this should remain a separate facility, become a new KCOV mode, or perhaps fit into a more general per-task value-observation infrastructure.​
-
 2. Second, the callback representation. Is it reasonable for num_fields to serve both as a count and as a tag?​
-
 3. Third, the userspace UAPI. The compiler callback passes size.​
 
 So we can observe the values, but the current ABI does not tell us the piece number, source offset, total number of pieces, or source-field identity.​
 
-That's a concrete ABI issue that I think we need to discuss. I prepared this session because I'd like to agree on these fundamental principles before polishing the implementation further.​
-
 # 20
+
+That's a concrete ABI issue that I think we need to discuss. I prepared this session because I'd like to agree on these fundamental principles before polishing the implementation further.​
 
 I'd especially like to hear perspectives from the LLVM, KCOV, tracing, Rust-for-Linux, and syzkaller communities. And I hope we can continue this discussion after the session as well. ​
