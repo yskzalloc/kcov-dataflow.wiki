@@ -6,9 +6,7 @@ Hello, everyone. My name is Yunseong Kim, and I work at Ericsson Software Techno
 
 The current RFC v3 series on the kernel mailing list works end-to-end, from the compiler all the way to the Linux kernel. However, the interface, including the callback ABI, is still an RFC.​
 
-I'd first like to share the proof-of-concept work I've done: inspecting the contracts of observed functions, finding security vulnerabilities in kernel space.​
-
-Then I'd like to discuss the direction for the compiler/runtime boundary, kernel integration, and the userspace record ABI.​
+I'd first like to share the proof-of-concept work I've done. Then I'd like to discuss the direction for the compiler/runtime boundary, kernel integration, and the userspace record ABI.​
 
 # 2
 
