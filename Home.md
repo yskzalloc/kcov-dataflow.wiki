@@ -103,10 +103,8 @@ Now I'd like to move on to the parts where I'm specifically looking for directio
 2. Second, the callback representation. Is it reasonable ABI?​
 3. Third, the userspace UAPI.
 
-So we can observe the values, but the current ABI does not tell us the piece number, source offset, total number of pieces, or source-field identity.​
-
 # 20
 
-That's a concrete ABI issue that I think we need to discuss. I prepared this session because I'd like to agree on these fundamental principles before polishing the implementation further.​
+I prepared this session because I'd like to agree on these fundamental principles before polishing the implementation further.​
 
 I'd especially like to hear perspectives from the LLVM, KCOV, tracing, Rust-for-Linux, and syzkaller communities. And I hope we can continue this discussion after the session as well. ​
